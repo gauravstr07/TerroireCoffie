@@ -1,0 +1,3202 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Terroir Coffee — Single-origin specialty coffee roasted with intention. Experience the third wave." />
+  <meta property="og:title" content="Terroir Coffee Roasters" />
+  <meta property="og:description" content="Where provenance meets craft. Specialty coffee roasted with intention." />
+  <title>Terroir Coffee Roasters</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Cormorant:ital,wght@1,400;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════════════════════════════
+       DESIGN SYSTEM — CSS VARIABLES
+    ═══════════════════════════════════════════ */
+    :root {
+      --color-bg: #f5f1ea;
+      --color-bg-alt: #ede8df;
+      --color-bg-card: #faf7f3;
+      --color-text: #2c2c2c;
+      --color-text-muted: #7a6e65;
+      --color-primary: #6f4e37;
+      --color-accent: #c8a27a;
+      --color-accent-light: #e8d5bb;
+      --color-border: rgba(111,78,55,0.12);
+      --color-shadow: rgba(111,78,55,0.15);
+      --color-overlay: rgba(44,28,16,0.55);
+      --color-success: #5a8a6a;
+      --color-error: #c0523a;
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+      --font-italic: 'Cormorant', Georgia, serif;
+
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 32px;
+      --space-5: 48px;
+      --space-6: 64px;
+      --space-7: 96px;
+      --space-8: 128px;
+
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --radius-full: 9999px;
+
+      --shadow-sm: 0 2px 12px var(--color-shadow);
+      --shadow-md: 0 8px 32px var(--color-shadow);
+      --shadow-lg: 0 20px 60px rgba(111,78,55,0.2);
+
+      --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+      --ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+      --ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
+
+      --nav-height: 72px;
+
+      transition: color 0.3s var(--ease-standard),
+                  background-color 0.3s var(--ease-standard);
+    }
+
+    [data-theme="dark"] {
+      --color-bg: #0f0d0b;
+      --color-bg-alt: #1a1512;
+      --color-bg-card: #1e1a16;
+      --color-text: #f1ece4;
+      --color-text-muted: #9a8e84;
+      --color-primary: #c8a27a;
+      --color-accent: #6f4e37;
+      --color-accent-light: #2a1f15;
+      --color-border: rgba(200,162,122,0.12);
+      --color-shadow: rgba(0,0,0,0.4);
+      --color-overlay: rgba(10,6,3,0.7);
+    }
+
+    /* ═══════════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.4s var(--ease-standard), color 0.4s var(--ease-standard);
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    ul, ol { list-style: none; }
+    input, textarea { font-family: inherit; }
+
+    ::selection { background: var(--color-accent-light); color: var(--color-primary); }
+
+    :focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 3px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--color-bg); }
+    ::-webkit-scrollbar-thumb { background: var(--color-accent); border-radius: var(--radius-full); }
+
+    /* ═══════════════════════════════════════════
+       NOISE TEXTURE OVERLAY
+    ═══════════════════════════════════════════ */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ═══════════════════════════════════════════
+       TYPOGRAPHY SYSTEM
+    ═══════════════════════════════════════════ */
+    .display-xl {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 8vw, 7.5rem);
+      font-weight: 300;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+    }
+
+    .display-lg {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+
+    .display-md {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    .eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+    }
+
+    .body-lg { font-size: 1.125rem; line-height: 1.7; color: var(--color-text-muted); }
+    .body-sm { font-size: 0.875rem; color: var(--color-text-muted); }
+
+    /* ═══════════════════════════════════════════
+       LAYOUT UTILITIES
+    ═══════════════════════════════════════════ */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 var(--space-3);
+    }
+
+    @media (min-width: 768px) {
+      .container { padding: 0 var(--space-5); }
+    }
+
+    .section-pad { padding: var(--space-7) 0; }
+    @media (min-width: 1024px) { .section-pad { padding: var(--space-8) 0; } }
+
+    /* ═══════════════════════════════════════════
+       ANIMATION SYSTEM
+    ═══════════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s var(--ease-decelerate),
+                  transform 0.7s var(--ease-decelerate);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-32px);
+      transition: opacity 0.7s var(--ease-decelerate),
+                  transform 0.7s var(--ease-decelerate);
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(32px);
+      transition: opacity 0.7s var(--ease-decelerate),
+                  transform 0.7s var(--ease-decelerate);
+    }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+
+    /* ═══════════════════════════════════════════
+       BUTTON COMPONENTS
+    ═══════════════════════════════════════════ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      padding: 14px 32px;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: var(--radius-full);
+      transition: transform 0.25s var(--ease-standard),
+                  box-shadow 0.25s var(--ease-standard),
+                  background-color 0.25s var(--ease-standard),
+                  color 0.25s var(--ease-standard);
+      white-space: nowrap;
+    }
+
+    .btn:hover { transform: scale(1.03); }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(111,78,55,0.35);
+    }
+    .btn-primary:hover { box-shadow: 0 8px 32px rgba(111,78,55,0.45); }
+
+    .btn-outline {
+      border: 1.5px solid currentColor;
+      color: var(--color-primary);
+    }
+    .btn-outline:hover {
+      background: var(--color-primary);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      color: var(--color-text);
+      padding: 10px 20px;
+    }
+    .btn-ghost:hover { background: var(--color-accent-light); color: var(--color-primary); }
+
+    /* ═══════════════════════════════════════════
+       NAVIGATION
+    ═══════════════════════════════════════════ */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      transition: background-color 0.4s var(--ease-standard),
+                  box-shadow 0.4s var(--ease-standard),
+                  backdrop-filter 0.4s var(--ease-standard);
+    }
+
+    .nav.scrolled {
+      background: rgba(245, 241, 234, 0.85);
+      backdrop-filter: blur(20px) saturate(1.4);
+      -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      box-shadow: 0 1px 0 var(--color-border);
+    }
+
+    [data-theme="dark"] .nav.scrolled {
+      background: rgba(15, 13, 11, 0.85);
+    }
+
+    .nav__inner {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 var(--space-3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    @media (min-width: 768px) { .nav__inner { padding: 0 var(--space-5); } }
+
+    .nav__logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      z-index: 1001;
+    }
+
+    .nav__logo-main {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--color-text);
+    }
+
+    .nav__logo-sub {
+      font-size: 0.55rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      font-weight: 500;
+    }
+
+    .nav__links {
+      display: none;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    @media (min-width: 1024px) { .nav__links { display: flex; } }
+
+    .nav__link {
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-text);
+      position: relative;
+      padding: 4px 0;
+    }
+
+    .nav__link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--color-primary);
+      transition: width 0.3s var(--ease-standard);
+    }
+
+    .nav__link:hover::after,
+    .nav__link.active::after { width: 100%; }
+
+    .nav__actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      z-index: 1001;
+    }
+
+    /* Theme Toggle */
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text);
+      transition: background-color 0.25s var(--ease-standard),
+                  transform 0.25s var(--ease-standard);
+    }
+
+    .theme-toggle:hover {
+      background: var(--color-accent-light);
+      transform: rotate(20deg);
+    }
+
+    .theme-toggle svg { width: 18px; height: 18px; }
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+    [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+    /* Hamburger */
+    .hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      justify-content: center;
+      align-items: flex-end;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    @media (min-width: 1024px) { .hamburger { display: none; } }
+
+    .hamburger__line {
+      height: 1.5px;
+      background: var(--color-text);
+      border-radius: var(--radius-full);
+      transition: transform 0.35s var(--ease-standard),
+                  opacity 0.35s var(--ease-standard),
+                  width 0.35s var(--ease-standard);
+    }
+
+    .hamburger__line:nth-child(1) { width: 22px; }
+    .hamburger__line:nth-child(2) { width: 16px; }
+    .hamburger__line:nth-child(3) { width: 22px; }
+
+    .hamburger.open .hamburger__line:nth-child(1) {
+      transform: translateY(6.5px) rotate(45deg);
+      width: 22px;
+    }
+    .hamburger.open .hamburger__line:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open .hamburger__line:nth-child(3) {
+      transform: translateY(-6.5px) rotate(-45deg);
+      width: 22px;
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: var(--color-bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-4);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: opacity 0.35s var(--ease-standard),
+                  transform 0.35s var(--ease-standard);
+    }
+
+    .mobile-menu.open {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateY(0);
+    }
+
+    .mobile-menu__link {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--color-text);
+      transition: color 0.2s var(--ease-standard);
+    }
+
+    .mobile-menu__link:hover { color: var(--color-primary); }
+
+    /* ═══════════════════════════════════════════
+       HERO SECTION
+    ═══════════════════════════════════════════ */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: var(--space-7);
+      overflow: hidden;
+    }
+
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    /* SVG / CSS art background — rich coffee imagery */
+    .hero__bg-visual {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 80% at 65% 40%, rgba(111,78,55,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 30% 80%, rgba(200,162,122,0.1) 0%, transparent 50%),
+        linear-gradient(160deg, #2c1810 0%, #4a2f1a 25%, #6b3e1e 50%, #3d1f0d 75%, #1a0d05 100%);
+    }
+
+    /* Coffee ring decorative element */
+    .hero__ring {
+      position: absolute;
+      width: min(600px, 80vw);
+      height: min(600px, 80vw);
+      border-radius: 50%;
+      right: -10%;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 1px solid rgba(200,162,122,0.15);
+      box-shadow:
+        inset 0 0 80px rgba(200,162,122,0.05),
+        0 0 120px rgba(200,162,122,0.08);
+    }
+
+    .hero__ring::before {
+      content: '';
+      position: absolute;
+      inset: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(200,162,122,0.1);
+    }
+
+    .hero__ring::after {
+      content: '';
+      position: absolute;
+      inset: 80px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,162,122,0.08) 0%, transparent 60%);
+    }
+
+    .hero__gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to right,
+        rgba(10, 5, 2, 0.85) 0%,
+        rgba(10, 5, 2, 0.6) 50%,
+        rgba(10, 5, 2, 0.2) 100%
+      );
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+    }
+
+    .hero__eyebrow {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+      color: var(--color-accent);
+    }
+
+    .hero__eyebrow-line {
+      width: 40px;
+      height: 1px;
+      background: var(--color-accent);
+    }
+
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 9vw, 8rem);
+      font-weight: 300;
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      color: #f5ede0;
+      margin-bottom: var(--space-4);
+    }
+
+    .hero__title em {
+      font-family: var(--font-italic);
+      font-style: italic;
+      color: var(--color-accent);
+      font-weight: 400;
+    }
+
+    .hero__body {
+      font-size: 1.05rem;
+      color: rgba(245,237,224,0.7);
+      line-height: 1.7;
+      max-width: 480px;
+      margin-bottom: var(--space-5);
+      font-weight: 300;
+    }
+
+    .hero__cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      align-items: center;
+    }
+
+    .btn-hero-primary {
+      background: var(--color-accent);
+      color: #1a0d05;
+      font-weight: 500;
+      box-shadow: 0 4px 24px rgba(200,162,122,0.3);
+    }
+
+    .btn-hero-primary:hover {
+      background: #d4b08c;
+      box-shadow: 0 8px 40px rgba(200,162,122,0.4);
+    }
+
+    .btn-hero-outline {
+      border: 1.5px solid rgba(245,237,224,0.4);
+      color: rgba(245,237,224,0.85);
+    }
+
+    .btn-hero-outline:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    .hero__scroll-indicator {
+      position: absolute;
+      bottom: var(--space-4);
+      right: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-1);
+      z-index: 1;
+      color: rgba(245,237,224,0.4);
+    }
+
+    .hero__scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, rgba(200,162,122,0.6), transparent);
+      animation: scrollLine 2.4s var(--ease-standard) infinite;
+    }
+
+    @keyframes scrollLine {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    .hero__scroll-text {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+    }
+
+    /* Floating coffee elements */
+    .hero__float {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(340px, 45vw);
+      display: none;
+      z-index: 1;
+    }
+
+    @media (min-width: 1024px) { .hero__float { display: block; } }
+
+    .hero__cup-art {
+      width: 100%;
+      animation: floatUp 6s ease-in-out infinite;
+    }
+
+    @keyframes floatUp {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-16px) rotate(2deg); }
+    }
+
+    /* ═══════════════════════════════════════════
+       MARQUEE STRIP
+    ═══════════════════════════════════════════ */
+    .marquee-strip {
+      background: var(--color-primary);
+      padding: var(--space-2) 0;
+      overflow: hidden;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: var(--space-5);
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+
+    .marquee-track:hover { animation-play-state: paused; }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      color: rgba(245,237,224,0.7);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      font-weight: 400;
+    }
+
+    .marquee-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      flex-shrink: 0;
+    }
+
+    /* ═══════════════════════════════════════════
+       ABOUT / STORY SECTION
+    ═══════════════════════════════════════════ */
+    .story {
+      background: var(--color-bg);
+    }
+
+    .story__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .story__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-8);
+      }
+    }
+
+    .story__visual {
+      position: relative;
+    }
+
+    .story__image-wrap {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      background: var(--color-accent-light);
+    }
+
+    .story__image-bg {
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(ellipse 60% 50% at 40% 60%, rgba(111,78,55,0.3) 0%, transparent 60%),
+        linear-gradient(135deg, #3d1f0d 0%, #6b3e1e 35%, #8b5e3c 60%, #c8a27a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* SVG coffee illustration inline */
+    .story__badge {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 120px;
+      height: 120px;
+      background: var(--color-bg-card);
+      border-radius: var(--radius-full);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--color-border);
+    }
+
+    .story__badge-num {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: var(--color-primary);
+      line-height: 1;
+    }
+
+    .story__badge-label {
+      font-size: 0.58rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .story__content { max-width: 520px; }
+    .story__content .eyebrow { margin-bottom: var(--space-3); }
+    .story__title { margin-bottom: var(--space-3); }
+
+    .story__text {
+      font-size: 1rem;
+      color: var(--color-text-muted);
+      line-height: 1.8;
+      margin-bottom: var(--space-3);
+    }
+
+    .story__quote {
+      padding: var(--space-3);
+      border-left: 2px solid var(--color-accent);
+      margin: var(--space-4) 0;
+    }
+
+    .story__quote-text {
+      font-family: var(--font-italic);
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--color-text);
+      line-height: 1.5;
+    }
+
+    .story__stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-3);
+      margin-top: var(--space-5);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .stat__num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--color-primary);
+      line-height: 1;
+    }
+
+    .stat__label {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-top: 4px;
+    }
+
+    /* ═══════════════════════════════════════════
+       MENU SECTION
+    ═══════════════════════════════════════════ */
+    .menu { background: var(--color-bg-alt); }
+
+    .menu__header {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto var(--space-6);
+    }
+
+    .menu__header .eyebrow { margin-bottom: var(--space-2); }
+    .menu__header .display-lg { margin-bottom: var(--space-2); }
+
+    /* Filters */
+    .menu__filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-1);
+      justify-content: center;
+      margin-bottom: var(--space-5);
+    }
+
+    .filter-btn {
+      padding: 8px 20px;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1.5px solid var(--color-border);
+      color: var(--color-text-muted);
+      background: transparent;
+      transition: all 0.25s var(--ease-standard);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #fff;
+    }
+
+    /* Menu Grid */
+    .menu__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+
+    @media (min-width: 480px) {
+      .menu__grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .menu__grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* Menu Card */
+    .menu-card {
+      background: var(--color-bg-card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      transition: transform 0.35s var(--ease-standard),
+                  box-shadow 0.35s var(--ease-standard);
+      cursor: pointer;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .menu-card.hidden {
+      display: none;
+    }
+
+    .menu-card.fade-out {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+
+    .menu-card__image {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .menu-card__image-bg {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s var(--ease-standard);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-card:hover .menu-card__image-bg { transform: scale(1.06); }
+
+    .menu-card__tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--color-primary);
+      color: #fff;
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+    }
+
+    .menu-card__body {
+      padding: var(--space-3);
+    }
+
+    .menu-card__name {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--color-text);
+      margin-bottom: 4px;
+    }
+
+    .menu-card__origin {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      margin-bottom: var(--space-2);
+    }
+
+    .menu-card__desc {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+      margin-bottom: var(--space-2);
+    }
+
+    .menu-card__footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .menu-card__price {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--color-primary);
+    }
+
+    .menu-card__add {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-full);
+      background: var(--color-accent-light);
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s, transform 0.2s;
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .menu-card__add:hover {
+      background: var(--color-primary);
+      color: #fff;
+      transform: rotate(90deg) scale(1.1);
+    }
+
+    .menu-card__flavors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: var(--space-2);
+    }
+
+    .flavor-chip {
+      font-size: 0.62rem;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      background: var(--color-accent-light);
+      color: var(--color-primary);
+      letter-spacing: 0.05em;
+    }
+
+    /* ═══════════════════════════════════════════
+       EXPERIENCE / PROCESS SECTION
+    ═══════════════════════════════════════════ */
+    .process { background: var(--color-bg); }
+
+    .process__header {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto var(--space-7);
+    }
+
+    .process__header .eyebrow { margin-bottom: var(--space-2); }
+
+    .process__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+
+    @media (min-width: 768px) { .process__grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .process__grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .process-card {
+      padding: var(--space-4);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border);
+      background: var(--color-bg-card);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s var(--ease-standard),
+                  box-shadow 0.3s var(--ease-standard),
+                  border-color 0.3s var(--ease-standard);
+    }
+
+    .process-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--color-accent-light) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.3s var(--ease-standard);
+    }
+
+    .process-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-accent);
+    }
+
+    .process-card:hover::before { opacity: 1; }
+
+    .process-card__number {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      font-weight: 300;
+      color: var(--color-accent-light);
+      line-height: 1;
+      margin-bottom: var(--space-2);
+      position: relative;
+    }
+
+    [data-theme="dark"] .process-card__number { color: rgba(200,162,122,0.15); }
+
+    .process-card__icon {
+      font-size: 2rem;
+      margin-bottom: var(--space-2);
+      position: relative;
+    }
+
+    .process-card__title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin-bottom: var(--space-1);
+      color: var(--color-text);
+      position: relative;
+    }
+
+    .process-card__text {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      line-height: 1.7;
+      position: relative;
+    }
+
+    /* ═══════════════════════════════════════════
+       FULL-WIDTH FEATURE BANNER
+    ═══════════════════════════════════════════ */
+    .feature-banner {
+      position: relative;
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .feature-banner__bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #1a0d05 0%, #3d1f0d 35%, #6b3e1e 65%, #2c1810 100%);
+    }
+
+    .feature-banner__pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(200,162,122,0.08) 0%, transparent 40%),
+        radial-gradient(circle at 80% 30%, rgba(200,162,122,0.06) 0%, transparent 35%);
+    }
+
+    .feature-banner__content {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+    }
+
+    .feature-banner__eyebrow {
+      color: var(--color-accent);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-3);
+    }
+
+    .feature-banner__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 300;
+      color: #f5ede0;
+      line-height: 1.05;
+      margin-bottom: var(--space-3);
+    }
+
+    .feature-banner__title em {
+      font-family: var(--font-italic);
+      font-style: italic;
+      color: var(--color-accent);
+    }
+
+    .feature-banner__text {
+      font-size: 1rem;
+      color: rgba(245,237,224,0.65);
+      line-height: 1.7;
+      margin-bottom: var(--space-4);
+      max-width: 480px;
+    }
+
+    /* ═══════════════════════════════════════════
+       TESTIMONIALS
+    ═══════════════════════════════════════════ */
+    .testimonials { background: var(--color-bg-alt); }
+
+    .testimonials__header {
+      text-align: center;
+      max-width: 480px;
+      margin: 0 auto var(--space-6);
+    }
+
+    .testimonials__header .eyebrow { margin-bottom: var(--space-2); }
+
+    .slider-wrapper {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slider-track {
+      display: flex;
+      transition: transform 0.6s var(--ease-standard);
+      will-change: transform;
+    }
+
+    .testimonial-slide {
+      min-width: 100%;
+      padding: 0 var(--space-1);
+    }
+
+    @media (min-width: 768px) {
+      .testimonial-slide { min-width: 50%; }
+    }
+
+    @media (min-width: 1024px) {
+      .testimonial-slide { min-width: 33.333%; }
+    }
+
+    .testimonial-card {
+      background: var(--color-bg-card);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      border: 1px solid var(--color-border);
+      height: 100%;
+    }
+
+    .testimonial-card__stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: var(--space-2);
+      color: var(--color-accent);
+      font-size: 0.8rem;
+    }
+
+    .testimonial-card__text {
+      font-family: var(--font-italic);
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--color-text);
+      margin-bottom: var(--space-3);
+    }
+
+    .testimonial-card__author {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .testimonial-card__avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .testimonial-card__avatar-bg {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: #fff;
+    }
+
+    .testimonial-card__name {
+      font-weight: 500;
+      font-size: 0.88rem;
+      color: var(--color-text);
+    }
+
+    .testimonial-card__role {
+      font-size: 0.72rem;
+      color: var(--color-text-muted);
+    }
+
+    .slider-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-2);
+      margin-top: var(--space-4);
+    }
+
+    .slider-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--color-border);
+      color: var(--color-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s var(--ease-standard);
+    }
+
+    .slider-btn:hover {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #fff;
+      transform: scale(1.08);
+    }
+
+    .slider-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .slider-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-border);
+      transition: all 0.3s var(--ease-standard);
+      cursor: pointer;
+    }
+
+    .slider-dot.active {
+      background: var(--color-primary);
+      transform: scale(1.5);
+    }
+
+    /* ═══════════════════════════════════════════
+       ORIGINS MAP SECTION
+    ═══════════════════════════════════════════ */
+    .origins { background: var(--color-bg); }
+
+    .origins__header {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto var(--space-6);
+    }
+
+    .origins__header .eyebrow { margin-bottom: var(--space-2); }
+
+    .origins__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+
+    @media (min-width: 768px) { .origins__grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .origins__grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .origin-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      background: var(--color-bg-card);
+      transition: transform 0.35s var(--ease-standard), box-shadow 0.35s var(--ease-standard);
+    }
+
+    .origin-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .origin-card__visual {
+      aspect-ratio: 16/9;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .origin-card__map-bg {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .origin-card__body {
+      padding: var(--space-3);
+    }
+
+    .origin-card__country {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .origin-card__region {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--color-text);
+      margin-bottom: var(--space-1);
+    }
+
+    .origin-card__notes {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+    }
+
+    .origin-card__meta {
+      display: flex;
+      gap: var(--space-3);
+      margin-top: var(--space-2);
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .origin-meta__item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .origin-meta__label {
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+
+    .origin-meta__value {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--color-text);
+    }
+
+    /* ═══════════════════════════════════════════
+       CONTACT / VISIT SECTION
+    ═══════════════════════════════════════════ */
+    .contact { background: var(--color-bg-alt); }
+
+    .contact__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+
+    @media (min-width: 1024px) {
+      .contact__grid { grid-template-columns: 1fr 1fr; gap: var(--space-8); }
+    }
+
+    .contact__info .eyebrow { margin-bottom: var(--space-3); }
+    .contact__info .display-md { margin-bottom: var(--space-3); }
+
+    .contact__text {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      line-height: 1.8;
+      margin-bottom: var(--space-4);
+    }
+
+    .contact__details {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .contact__detail {
+      display: flex;
+      gap: var(--space-2);
+      align-items: flex-start;
+    }
+
+    .contact__detail-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      background: var(--color-accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-primary);
+      flex-shrink: 0;
+      font-size: 0.9rem;
+    }
+
+    .contact__detail-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-bottom: 2px;
+    }
+
+    .contact__detail-value {
+      font-size: 0.9rem;
+      color: var(--color-text);
+      font-weight: 400;
+    }
+
+    /* Contact Form */
+    .contact-form {
+      background: var(--color-bg-card);
+      border-radius: var(--radius-xl);
+      padding: var(--space-5);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-form__title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin-bottom: var(--space-4);
+      color: var(--color-text);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+      margin-bottom: var(--space-3);
+    }
+
+    @media (min-width: 480px) { .form-row { grid-template-columns: 1fr 1fr; } }
+
+    .form-field {
+      position: relative;
+    }
+
+    .form-field label {
+      position: absolute;
+      left: 16px;
+      top: 14px;
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      transition: all 0.25s var(--ease-standard);
+      pointer-events: none;
+      background: var(--color-bg-card);
+      padding: 0 4px;
+    }
+
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      width: 100%;
+      padding: 14px 16px;
+      background: transparent;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      color: var(--color-text);
+      font-size: 0.88rem;
+      transition: border-color 0.25s var(--ease-standard),
+                  box-shadow 0.25s var(--ease-standard);
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    .form-field textarea { resize: vertical; min-height: 110px; }
+
+    .form-field input:focus,
+    .form-field textarea:focus,
+    .form-field select:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(111,78,55,0.1);
+    }
+
+    .form-field input:focus + label,
+    .form-field input:not(:placeholder-shown) + label,
+    .form-field textarea:focus + label,
+    .form-field textarea:not(:placeholder-shown) + label,
+    .form-field select:focus + label,
+    .form-field.has-value label {
+      top: -8px;
+      font-size: 0.68rem;
+      color: var(--color-primary);
+      letter-spacing: 0.06em;
+    }
+
+    .form-field input::placeholder,
+    .form-field textarea::placeholder { opacity: 0; }
+
+    .form-field .error-msg {
+      font-size: 0.7rem;
+      color: var(--color-error);
+      margin-top: 4px;
+      display: none;
+      animation: shake 0.4s var(--ease-standard);
+    }
+
+    .form-field.has-error input,
+    .form-field.has-error textarea {
+      border-color: var(--color-error);
+    }
+
+    .form-field.has-error .error-msg { display: block; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-4px); }
+      40%, 80% { transform: translateX(4px); }
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 16px;
+      margin-top: var(--space-1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-submit .btn-text { transition: opacity 0.2s; }
+    .form-submit .btn-loader {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+    }
+
+    .form-submit.loading .btn-text { opacity: 0; }
+    .form-submit.loading .btn-loader { opacity: 1; }
+
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: var(--space-5);
+    }
+
+    .form-success.show { display: block; }
+    .form-success__icon {
+      font-size: 2.5rem;
+      margin-bottom: var(--space-2);
+    }
+
+    .form-success__title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: var(--color-text);
+      margin-bottom: var(--space-2);
+    }
+
+    .form-success__text { font-size: 0.9rem; color: var(--color-text-muted); }
+
+    /* ═══════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════ */
+    .footer {
+      background: #0f0d0b;
+      color: rgba(245,237,224,0.65);
+      padding: var(--space-7) 0 var(--space-4);
+    }
+
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+      margin-bottom: var(--space-6);
+    }
+
+    @media (min-width: 768px) { .footer__grid { grid-template-columns: 2fr 1fr 1fr 1fr; } }
+
+    .footer__brand { max-width: 280px; }
+
+    .footer__logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: #f5ede0;
+      margin-bottom: var(--space-2);
+    }
+
+    .footer__tagline {
+      font-family: var(--font-italic);
+      font-style: italic;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: var(--space-3);
+    }
+
+    .footer__social {
+      display: flex;
+      gap: var(--space-1);
+    }
+
+    .social-link {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(245,237,224,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(245,237,224,0.6);
+      font-size: 0.8rem;
+      transition: all 0.25s var(--ease-standard);
+    }
+
+    .social-link:hover {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      color: #0f0d0b;
+      transform: translateY(-2px);
+    }
+
+    .footer__col-title {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,237,224,0.4);
+      margin-bottom: var(--space-3);
+      font-weight: 500;
+    }
+
+    .footer__links {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .footer__link {
+      font-size: 0.85rem;
+      color: rgba(245,237,224,0.6);
+      transition: color 0.2s;
+    }
+
+    .footer__link:hover { color: var(--color-accent); }
+
+    .footer__bottom {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      padding-top: var(--space-4);
+      border-top: 1px solid rgba(245,237,224,0.08);
+      align-items: center;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer__bottom { flex-direction: row; justify-content: space-between; text-align: left; }
+    }
+
+    .footer__copyright { font-size: 0.75rem; color: rgba(245,237,224,0.3); }
+
+    /* ═══════════════════════════════════════════
+       PAGE LOADER
+    ═══════════════════════════════════════════ */
+    .page-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: #0f0d0b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-4);
+      transition: opacity 0.7s var(--ease-standard), transform 0.7s var(--ease-standard);
+    }
+
+    .page-loader.done {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+    }
+
+    .loader__logo {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: #f5ede0;
+      letter-spacing: 0.04em;
+    }
+
+    .loader__bar-wrap {
+      width: 180px;
+      height: 1px;
+      background: rgba(245,237,224,0.15);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .loader__bar {
+      height: 100%;
+      background: var(--color-accent);
+      width: 0%;
+      border-radius: var(--radius-full);
+      transition: width 1.2s var(--ease-decelerate);
+    }
+
+    .loader__text {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(245,237,224,0.35);
+    }
+
+    /* ═══════════════════════════════════════════
+       SKELETON UI
+    ═══════════════════════════════════════════ */
+    .skeleton {
+      background: linear-gradient(
+        90deg,
+        var(--color-accent-light) 25%,
+        var(--color-bg-alt) 50%,
+        var(--color-accent-light) 75%
+      );
+      background-size: 200% 100%;
+      animation: shimmer 1.6s ease-in-out infinite;
+      border-radius: var(--radius-sm);
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    /* ═══════════════════════════════════════════
+       BACK TO TOP
+    ═══════════════════════════════════════════ */
+    .back-to-top {
+      position: fixed;
+      bottom: var(--space-4);
+      right: var(--space-4);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 500;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.35s var(--ease-standard),
+                  transform 0.35s var(--ease-standard),
+                  background-color 0.25s;
+      pointer-events: none;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: all;
+    }
+
+    .back-to-top:hover { background: var(--color-accent); transform: translateY(-3px); }
+
+    /* ═══════════════════════════════════════════
+       COFFEE SVG ILLUSTRATIONS
+    ═══════════════════════════════════════════ */
+    .coffee-cup-svg { filter: drop-shadow(0 16px 32px rgba(0,0,0,0.3)); }
+
+    /* ═══════════════════════════════════════════
+       TOAST NOTIFICATION
+    ═══════════════════════════════════════════ */
+    .toast {
+      position: fixed;
+      bottom: var(--space-4);
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--color-text);
+      color: var(--color-bg);
+      padding: 12px 24px;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 400;
+      z-index: 2000;
+      transition: transform 0.4s var(--ease-standard), opacity 0.4s;
+      opacity: 0;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* ═══════════════════════════════════════════
+       GLASSMORPHISM CARD (for feature areas)
+    ═══════════════════════════════════════════ */
+    .glass-card {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+    }
+
+    /* ═══════════════════════════════════════════
+       SECTION DIVIDER
+    ═══════════════════════════════════════════ */
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: var(--color-accent);
+      margin: var(--space-3) 0;
+    }
+
+    .divider--center { margin: var(--space-3) auto; }
+
+    /* ═══════════════════════════════════════════
+       RESPONSIVE HELPERS
+    ═══════════════════════════════════════════ */
+    @media (max-width: 479px) {
+      .hero__title { font-size: clamp(3rem, 14vw, 5rem); }
+      .contact-form { padding: var(--space-3); }
+    }
+
+    /* ═══════════════════════════════════════════
+       REDUCED MOTION
+    ═══════════════════════════════════════════ */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal, .reveal-left, .reveal-right { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ░░░░░░ PAGE LOADER ░░░░░░ -->
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <div class="loader__logo">Terroir</div>
+    <div class="loader__bar-wrap">
+      <div class="loader__bar" id="loaderBar"></div>
+    </div>
+    <div class="loader__text">Sourcing the perfect cup</div>
+  </div>
+
+  <!-- ░░░░░░ NAVIGATION ░░░░░░ -->
+  <nav class="nav" id="mainNav" role="navigation" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="#hero" class="nav__logo" aria-label="Terroir Coffee Roasters — Home">
+        <span class="nav__logo-main">Terroir</span>
+        <span class="nav__logo-sub">Coffee Roasters</span>
+      </a>
+
+      <ul class="nav__links" role="list">
+        <li><a href="#story" class="nav__link" data-section="story">Our Story</a></li>
+        <li><a href="#menu" class="nav__link" data-section="menu">Menu</a></li>
+        <li><a href="#process" class="nav__link" data-section="process">Craft</a></li>
+        <li><a href="#origins" class="nav__link" data-section="origins">Origins</a></li>
+        <li><a href="#contact" class="nav__link" data-section="contact">Visit</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+
+        <a href="#menu" class="btn btn-primary" style="display:none;" id="navCta" aria-label="Order Now">
+          Order
+        </a>
+
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
+    <nav aria-label="Mobile menu links">
+      <a href="#story" class="mobile-menu__link" data-mobile-link>Our Story</a>
+      <a href="#menu" class="mobile-menu__link" data-mobile-link>Menu</a>
+      <a href="#process" class="mobile-menu__link" data-mobile-link>Craft</a>
+      <a href="#origins" class="mobile-menu__link" data-mobile-link>Origins</a>
+      <a href="#contact" class="mobile-menu__link" data-mobile-link>Visit Us</a>
+    </nav>
+  </div>
+
+  <main>
+
+    <!-- ░░░░░░ HERO ░░░░░░ -->
+    <section class="hero" id="hero" aria-labelledby="heroHeading">
+      <div class="hero__bg">
+        <div class="hero__bg-visual"></div>
+        <div class="hero__ring" aria-hidden="true"></div>
+        <div class="hero__gradient"></div>
+      </div>
+
+      <!-- Floating cup SVG art -->
+      <div class="hero__float" aria-hidden="true">
+        <svg class="hero__cup-art coffee-cup-svg" viewBox="0 0 320 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cup body -->
+          <path d="M60 140 L80 320 Q80 340 100 340 L220 340 Q240 340 240 320 L260 140 Z" fill="url(#cupGrad)" stroke="rgba(200,162,122,0.3)" stroke-width="1"/>
+          <!-- Cup rim -->
+          <ellipse cx="160" cy="140" rx="100" ry="18" fill="url(#rimGrad)" stroke="rgba(200,162,122,0.4)" stroke-width="1"/>
+          <!-- Coffee surface -->
+          <ellipse cx="160" cy="140" rx="96" ry="14" fill="url(#coffeeGrad)"/>
+          <!-- Latte art swirl -->
+          <path d="M140 135 Q155 120 170 135 Q185 150 200 135" stroke="rgba(245,237,224,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="160" cy="138" r="8" fill="rgba(245,237,224,0.15)"/>
+          <!-- Handle -->
+          <path d="M255 180 Q295 180 295 210 Q295 240 255 240" stroke="rgba(200,162,122,0.5)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <!-- Saucer -->
+          <ellipse cx="160" cy="348" rx="130" ry="16" fill="url(#saucerGrad)" stroke="rgba(200,162,122,0.2)" stroke-width="1"/>
+          <ellipse cx="160" cy="345" rx="90" ry="8" fill="rgba(200,162,122,0.1)"/>
+          <!-- Steam -->
+          <path d="M130 125 Q125 105 130 88 Q135 70 130 52" stroke="rgba(245,237,224,0.25)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M160 118 Q155 95 160 78 Q165 60 160 40" stroke="rgba(245,237,224,0.2)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M190 125 Q195 105 190 88 Q185 70 190 52" stroke="rgba(245,237,224,0.25)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="cupGrad" x1="60" y1="140" x2="260" y2="340" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#8b5e3c"/>
+              <stop offset="100%" stop-color="#3d1f0d"/>
+            </linearGradient>
+            <linearGradient id="rimGrad" x1="60" y1="122" x2="260" y2="158" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#a0724a"/>
+              <stop offset="100%" stop-color="#6b3e1e"/>
+            </linearGradient>
+            <radialGradient id="coffeeGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#3d1f0d"/>
+              <stop offset="100%" stop-color="#1a0d05"/>
+            </radialGradient>
+            <linearGradient id="saucerGrad" x1="30" y1="340" x2="290" y2="364" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#8b5e3c"/>
+              <stop offset="100%" stop-color="#3d1f0d"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="container">
+        <div class="hero__content">
+          <div class="hero__eyebrow reveal delay-1">
+            <span class="hero__eyebrow-line"></span>
+            <span class="eyebrow" style="color:var(--color-accent)">Est. 2015 — Specialty Roasters</span>
+          </div>
+
+          <h1 class="hero__title reveal delay-2" id="heroHeading">
+            Where<br/>
+            <em>provenance</em><br/>
+            meets craft
+          </h1>
+
+          <p class="hero__body reveal delay-3">
+            Single-origin coffees traced from altitude to cup. We work directly with farmers across Ethiopia, Colombia, and beyond — roasting with intention, serving with care.
+          </p>
+
+          <div class="hero__cta reveal delay-4">
+            <a href="#menu" class="btn btn-hero-primary">
+              Explore the Menu
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="m9 18 6-6-6-6"/>
+              </svg>
+            </a>
+            <a href="#story" class="btn btn-hero-outline">
+              Our Story
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__scroll-indicator" aria-hidden="true">
+        <div class="hero__scroll-line"></div>
+        <span class="hero__scroll-text">Scroll</span>
+      </div>
+    </section>
+
+    <!-- ░░░░░░ MARQUEE ░░░░░░ -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack">
+        <!-- duplicated for seamless loop -->
+        <span class="marquee-item"><span class="marquee-dot"></span>Ethiopia Yirgacheffe</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Colombia Huila</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Guatemala Antigua</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Kenya AA</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Panama Geisha</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Brazil Cerrado</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Burundi Kayanza</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Costa Rica Tarrazu</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Ethiopia Yirgacheffe</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Colombia Huila</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Guatemala Antigua</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Kenya AA</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Panama Geisha</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Brazil Cerrado</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Burundi Kayanza</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Costa Rica Tarrazu</span>
+      </div>
+    </div>
+
+    <!-- ░░░░░░ STORY ░░░░░░ -->
+    <section class="story section-pad" id="story" aria-labelledby="storyHeading">
+      <div class="container">
+        <div class="story__grid">
+          <div class="story__visual reveal-left">
+            <div class="story__image-wrap">
+              <div class="story__image-bg">
+                <!-- SVG Coffee bag / roaster art -->
+                <svg viewBox="0 0 280 360" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:70%;opacity:0.9">
+                  <rect x="60" y="80" width="160" height="220" rx="12" fill="rgba(200,162,122,0.15)" stroke="rgba(200,162,122,0.3)" stroke-width="1.5"/>
+                  <rect x="80" y="100" width="120" height="80" rx="6" fill="rgba(200,162,122,0.08)" stroke="rgba(200,162,122,0.2)" stroke-width="1"/>
+                  <text x="140" y="148" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="22" font-weight="300" fill="rgba(245,237,224,0.7)" letter-spacing="2">TERROIR</text>
+                  <text x="140" y="168" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="7" fill="rgba(245,237,224,0.35)" letter-spacing="3">COFFEE ROASTERS</text>
+                  <circle cx="140" cy="230" r="30" fill="none" stroke="rgba(200,162,122,0.25)" stroke-width="1"/>
+                  <path d="M120 230 Q135 210 150 230 Q165 250 180 230" stroke="rgba(200,162,122,0.4)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                  <path d="M60 80 Q90 60 140 55 Q190 60 220 80" stroke="rgba(200,162,122,0.2)" stroke-width="1.5" fill="none"/>
+                  <line x1="80" y1="290" x2="200" y2="290" stroke="rgba(200,162,122,0.15)" stroke-width="1"/>
+                  <text x="140" y="310" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="7" fill="rgba(245,237,224,0.25)" letter-spacing="2">SINGLE ORIGIN · 250g</text>
+                </svg>
+              </div>
+            </div>
+            <div class="story__badge" aria-label="Over 200 micro-lots sourced">
+              <span class="story__badge-num">200+</span>
+              <span class="story__badge-label">Micro-lots<br/>Sourced</span>
+            </div>
+          </div>
+
+          <div class="story__content">
+            <p class="eyebrow reveal delay-1">The Story</p>
+            <h2 class="display-lg story__title reveal delay-2" id="storyHeading">Rooted in<br/>relationship</h2>
+            <div class="divider reveal delay-2"></div>
+
+            <p class="story__text reveal delay-3">
+              We started Terroir because we believed coffee had more to say — if only someone would listen. Not a commodity to be traded, but a conversation between soil, climate, farmer, and roaster.
+            </p>
+
+            <p class="story__text reveal delay-4">
+              Every lot we source comes with a story: the farmer's name, the altitude, the processing method. We visit our partners annually, ensuring fair premiums and long-term relationships that outlast trends.
+            </p>
+
+            <blockquote class="story__quote reveal delay-4">
+              <p class="story__quote-text">"The cup is just the conclusion. The real work happens in the field, in the relationship, in the listening."</p>
+            </blockquote>
+
+            <div class="story__stats reveal delay-5">
+              <div class="stat">
+                <div class="stat__num">18</div>
+                <div class="stat__label">Origins</div>
+              </div>
+              <div class="stat">
+                <div class="stat__num">9</div>
+                <div class="stat__label">Years</div>
+              </div>
+              <div class="stat">
+                <div class="stat__num">42</div>
+                <div class="stat__label">Farms</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░░░░░ MENU ░░░░░░ -->
+    <section class="menu section-pad" id="menu" aria-labelledby="menuHeading">
+      <div class="container">
+        <div class="menu__header">
+          <p class="eyebrow reveal">The Menu</p>
+          <h2 class="display-lg reveal delay-1" id="menuHeading">A cup for<br/>every mood</h2>
+          <div class="divider divider--center reveal delay-1"></div>
+          <p class="body-lg reveal delay-2">From gentle naturals to vibrant washed lots, each offering is selected for its expressive character and provenance.</p>
+        </div>
+
+        <div class="menu__filters reveal delay-1" role="group" aria-label="Filter menu by category">
+          <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" data-filter="espresso" aria-pressed="false">Espresso</button>
+          <button class="filter-btn" data-filter="filter" aria-pressed="false">Filter</button>
+          <button class="filter-btn" data-filter="cold" aria-pressed="false">Cold Brew</button>
+          <button class="filter-btn" data-filter="seasonal" aria-pressed="false">Seasonal</button>
+        </div>
+
+        <div class="menu__grid" id="menuGrid" role="list" aria-live="polite" aria-label="Menu items">
+          <!-- Cards generated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░░░░░ PROCESS / CRAFT ░░░░░░ -->
+    <section class="process section-pad" id="process" aria-labelledby="processHeading">
+      <div class="container">
+        <div class="process__header">
+          <p class="eyebrow reveal">The Craft</p>
+          <h2 class="display-lg reveal delay-1" id="processHeading">From cherry<br/>to cup</h2>
+          <div class="divider divider--center reveal delay-1"></div>
+          <p class="body-lg reveal delay-2">Four deliberate stages. Each one shaped by respect for the bean and the people who grew it.</p>
+        </div>
+
+        <div class="process__grid">
+          <article class="process-card reveal delay-1">
+            <div class="process-card__number" aria-hidden="true">01</div>
+            <div class="process-card__icon" aria-hidden="true">🌿</div>
+            <h3 class="process-card__title">Source</h3>
+            <p class="process-card__text">We travel to origin, cup hundreds of lots, and select only those with story and exceptional quality. Relationships over contracts.</p>
+          </article>
+
+          <article class="process-card reveal delay-2">
+            <div class="process-card__number" aria-hidden="true">02</div>
+            <div class="process-card__icon" aria-hidden="true">🔥</div>
+            <h3 class="process-card__title">Roast</h3>
+            <p class="process-card__text">Small batches on a 12kg Loring roaster. Each profile is developed through multiple iterations to honor the bean's character.</p>
+          </article>
+
+          <article class="process-card reveal delay-3">
+            <div class="process-card__number" aria-hidden="true">03</div>
+            <div class="process-card__icon" aria-hidden="true">⚗️</div>
+            <h3 class="process-card__title">Taste</h3>
+            <p class="process-card__text">Every roast is cupped by our team. We calibrate continuously, refining profiles until the cup speaks with clarity and precision.</p>
+          </article>
+
+          <article class="process-card reveal delay-4">
+            <div class="process-card__number" aria-hidden="true">04</div>
+            <div class="process-card__icon" aria-hidden="true">☕</div>
+            <h3 class="process-card__title">Serve</h3>
+            <p class="process-card__text">Brewed with calibrated equipment and mindful technique. Every variable considered so you can simply experience the result.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░░░░░ FEATURE BANNER ░░░░░░ -->
+    <section class="feature-banner" aria-label="Subscription offer">
+      <div class="feature-banner__bg"></div>
+      <div class="feature-banner__pattern" aria-hidden="true"></div>
+      <div class="container">
+        <div class="feature-banner__content">
+          <div class="feature-banner__eyebrow reveal delay-1">
+            <span style="width:32px;height:1px;background:var(--color-accent);display:inline-block;"></span>
+            <span class="eyebrow" style="color:var(--color-accent)">Coffee Subscription</span>
+          </div>
+          <h2 class="feature-banner__title reveal delay-2">
+            Freshness<br/>delivered to<br/><em>your door</em>
+          </h2>
+          <p class="feature-banner__text reveal delay-3">
+            Weekly or fortnightly. You choose the frequency, the origin, the grind. We handle the rest — roasted to order and dispatched within 48 hours.
+          </p>
+          <div class="reveal delay-4">
+            <a href="#contact" class="btn btn-hero-primary">
+              Start a Subscription
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="m9 18 6-6-6-6"/>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Glass stats row -->
+          <div style="display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-5);" class="reveal delay-5">
+            <div class="glass-card" style="padding:var(--space-2) var(--space-3);">
+              <div style="font-family:var(--font-display);font-size:1.4rem;color:#f5ede0;font-weight:300;">Free</div>
+              <div style="font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,237,224,0.45);">Shipping</div>
+            </div>
+            <div class="glass-card" style="padding:var(--space-2) var(--space-3);">
+              <div style="font-family:var(--font-display);font-size:1.4rem;color:#f5ede0;font-weight:300;">48hr</div>
+              <div style="font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,237,224,0.45);">Roast to Ship</div>
+            </div>
+            <div class="glass-card" style="padding:var(--space-2) var(--space-3);">
+              <div style="font-family:var(--font-display);font-size:1.4rem;color:#f5ede0;font-weight:300;">Pause</div>
+              <div style="font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,237,224,0.45);">Anytime</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░░░░░ ORIGINS ░░░░░░ -->
+    <section class="origins section-pad" id="origins" aria-labelledby="originsHeading">
+      <div class="container">
+        <div class="origins__header">
+          <p class="eyebrow reveal">Provenance</p>
+          <h2 class="display-lg reveal delay-1" id="originsHeading">The world<br/>in your cup</h2>
+          <div class="divider divider--center reveal delay-1"></div>
+          <p class="body-lg reveal delay-2">Each origin brings a distinct voice. Terroir is the French word for the way land speaks through what it produces.</p>
+        </div>
+
+        <div class="origins__grid" id="originsGrid">
+          <!-- Generated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░░░░░ TESTIMONIALS ░░░░░░ -->
+    <section class="testimonials section-pad" id="testimonials" aria-labelledby="testimonialsHeading">
+      <div class="container">
+        <div class="testimonials__header">
+          <p class="eyebrow reveal">Community</p>
+          <h2 class="display-lg reveal delay-1" id="testimonialsHeading">Voices from<br/>the community</h2>
+          <div class="divider divider--center reveal delay-1"></div>
+        </div>
+
+        <div class="slider-wrapper reveal delay-2" role="region" aria-label="Testimonials slider">
+          <div class="slider-track" id="sliderTrack" aria-live="polite">
+            <!-- Generated by JS -->
+          </div>
+        </div>
+
+        <div class="slider-controls" aria-label="Slider controls">
+          <button class="slider-btn" id="sliderPrev" aria-label="Previous testimonials">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"/>
+            </svg>
+          </button>
+          <div class="slider-dots" id="sliderDots" aria-label="Slider position" role="tablist"></div>
+          <button class="slider-btn" id="sliderNext" aria-label="Next testimonials">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░░░░░ CONTACT ░░░░░░ -->
+    <section class="contact section-pad" id="contact" aria-labelledby="contactHeading">
+      <div class="container">
+        <div class="contact__grid">
+          <div class="contact__info">
+            <p class="eyebrow reveal">Visit & Connect</p>
+            <h2 class="display-md reveal delay-1" id="contactHeading">Come in for<br/>a cup</h2>
+            <div class="divider reveal delay-1"></div>
+            <p class="contact__text reveal delay-2">
+              Our café is a place to slow down. No laptops before noon. Just good coffee, quiet conversations, and the smell of freshly roasted beans drifting from the back room.
+            </p>
+
+            <div class="contact__details reveal delay-3">
+              <div class="contact__detail">
+                <div class="contact__detail-icon" aria-hidden="true">📍</div>
+                <div>
+                  <div class="contact__detail-label">Address</div>
+                  <div class="contact__detail-value">12 Roastery Lane, Shoreditch<br/>London, E1 6RF</div>
+                </div>
+              </div>
+              <div class="contact__detail">
+                <div class="contact__detail-icon" aria-hidden="true">🕐</div>
+                <div>
+                  <div class="contact__detail-label">Hours</div>
+                  <div class="contact__detail-value">Mon–Fri 7:30am – 6pm<br/>Sat–Sun 8am – 5pm</div>
+                </div>
+              </div>
+              <div class="contact__detail">
+                <div class="contact__detail-icon" aria-hidden="true">✉️</div>
+                <div>
+                  <div class="contact__detail-label">Email</div>
+                  <div class="contact__detail-value">hello@terroir.coffee</div>
+                </div>
+              </div>
+              <div class="contact__detail">
+                <div class="contact__detail-icon" aria-hidden="true">📞</div>
+                <div>
+                  <div class="contact__detail-label">Phone</div>
+                  <div class="contact__detail-value">+44 20 7946 0123</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal delay-2">
+            <div class="contact-form" id="contactFormWrap" aria-label="Contact form">
+              <h3 class="contact-form__title">Send us a note</h3>
+
+              <form id="contactForm" novalidate aria-label="Send a message to Terroir Coffee">
+                <div class="form-row">
+                  <div class="form-field" id="fieldName">
+                    <input type="text" id="name" name="name" placeholder="Name" autocomplete="name" aria-required="true" />
+                    <label for="name">Your name</label>
+                    <span class="error-msg" role="alert">Please enter your name</span>
+                  </div>
+                  <div class="form-field" id="fieldEmail">
+                    <input type="email" id="email" name="email" placeholder="Email" autocomplete="email" aria-required="true" />
+                    <label for="email">Email address</label>
+                    <span class="error-msg" role="alert">Please enter a valid email</span>
+                  </div>
+                </div>
+
+                <div class="form-row" style="grid-template-columns:1fr;">
+                  <div class="form-field" id="fieldSubject">
+                    <select id="subject" name="subject" aria-label="Subject">
+                      <option value="" disabled selected></option>
+                      <option value="visit">Planning a Visit</option>
+                      <option value="subscription">Coffee Subscription</option>
+                      <option value="wholesale">Wholesale Enquiry</option>
+                      <option value="event">Private Event</option>
+                      <option value="other">Something Else</option>
+                    </select>
+                    <label for="subject">Subject</label>
+                  </div>
+                </div>
+
+                <div class="form-row" style="grid-template-columns:1fr;">
+                  <div class="form-field" id="fieldMessage">
+                    <textarea id="message" name="message" placeholder="Message" aria-required="true"></textarea>
+                    <label for="message">Your message</label>
+                    <span class="error-msg" role="alert">Please write your message</span>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary form-submit" id="formSubmit">
+                  <span class="btn-text">Send Message</span>
+                  <span class="btn-loader" aria-hidden="true"><span class="spinner"></span></span>
+                </button>
+              </form>
+
+              <div class="form-success" id="formSuccess" aria-live="polite">
+                <div class="form-success__icon" aria-hidden="true">☕</div>
+                <h3 class="form-success__title">Message received</h3>
+                <p class="form-success__text">Thank you for reaching out. We'll be in touch within one working day — over a good cup, of course.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ░░░░░░ FOOTER ░░░░░░ -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <div class="footer__logo">Terroir</div>
+          <p class="footer__tagline">Where provenance meets craft. Specialty coffee roasted with intention in London since 2015.</p>
+          <div class="footer__social" aria-label="Social media links">
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Twitter / X">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M4 4l16 16M4 20L20 4"/>
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Facebook">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer__col">
+          <div class="footer__col-title">Visit</div>
+          <ul class="footer__links" role="list">
+            <li><a href="#menu" class="footer__link">Menu</a></li>
+            <li><a href="#origins" class="footer__link">Our Coffees</a></li>
+            <li><a href="#contact" class="footer__link">Find Us</a></li>
+            <li><a href="#" class="footer__link">Private Events</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <div class="footer__col-title">Shop</div>
+          <ul class="footer__links" role="list">
+            <li><a href="#" class="footer__link">Online Store</a></li>
+            <li><a href="#" class="footer__link">Subscriptions</a></li>
+            <li><a href="#" class="footer__link">Brewing Gear</a></li>
+            <li><a href="#" class="footer__link">Gift Cards</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <div class="footer__col-title">Learn</div>
+          <ul class="footer__links" role="list">
+            <li><a href="#" class="footer__link">Brewing Guides</a></li>
+            <li><a href="#process" class="footer__link">Roasting Process</a></li>
+            <li><a href="#" class="footer__link">Cupping Notes</a></li>
+            <li><a href="#" class="footer__link">Barista Classes</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">© 2024 Terroir Coffee Roasters Ltd. All rights reserved.</p>
+        <div style="display:flex;gap:var(--space-3);">
+          <a href="#" class="footer__link" style="font-size:0.75rem;">Privacy Policy</a>
+          <a href="#" class="footer__link" style="font-size:0.75rem;">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Scroll back to top">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ░░░░░░░░░░░░░░ JAVASCRIPT ░░░░░░░░░░░░░░ -->
+  <script>
+    /* ═══════════════════════════════════════════
+       DATA
+    ═══════════════════════════════════════════ */
+    const MENU_ITEMS = [
+      {
+        id: 1, name: 'Yirgacheffe Natural', origin: 'Ethiopia', price: '4.50',
+        desc: 'Blueberry, jasmine, dark chocolate. A heady, fruit-forward natural with remarkable clarity.',
+        flavors: ['Blueberry', 'Jasmine', 'Dark Choc'], category: 'filter', tag: 'Staff Pick',
+        color: 'linear-gradient(145deg,#2d1b4e,#6b3e1e)'
+      },
+      {
+        id: 2, name: 'Huila Washed', origin: 'Colombia', price: '4.00',
+        desc: 'Red apple, caramel, gentle citrus brightness. Clean and balanced for any time of day.',
+        flavors: ['Red Apple', 'Caramel', 'Citrus'], category: 'filter',
+        color: 'linear-gradient(145deg,#1a4d2e,#3d1f0d)'
+      },
+      {
+        id: 3, name: 'Espresso Blend', origin: 'Multi-origin', price: '3.80',
+        desc: 'Hazelnut, milk chocolate, and a lingering sweetness. Developed for milk-based drinks.',
+        flavors: ['Hazelnut', 'Milk Choc', 'Sweet'], category: 'espresso', tag: 'House',
+        color: 'linear-gradient(145deg,#3d1f0d,#1a0d05)'
+      },
+      {
+        id: 4, name: 'Geisha Pour-Over', origin: 'Panama', price: '9.50',
+        desc: 'Peach tea, bergamot, mango. The world\'s most expressive variety, served with intention.',
+        flavors: ['Peach', 'Bergamot', 'Mango'], category: 'filter', tag: 'Rare',
+        color: 'linear-gradient(145deg,#1a3a4d,#0d2d1a)'
+      },
+      {
+        id: 5, name: 'Cold Brew Reserve', origin: 'Kenya', price: '5.00',
+        desc: 'Blackcurrant, tomato, complex acidity. 18-hour cold steep for a silky concentrate.',
+        flavors: ['Blackcurrant', 'Tomato', 'Winey'], category: 'cold',
+        color: 'linear-gradient(145deg,#0d1a2d,#1a0d2d)'
+      },
+      {
+        id: 6, name: 'Cortado', origin: 'Colombia', price: '3.50',
+        desc: 'Equal parts ristretto and warm milk. The purist\'s milk drink — nothing more, nothing less.',
+        flavors: ['Espresso', 'Silky Milk'], category: 'espresso',
+        color: 'linear-gradient(145deg,#4d2d1a,#2d1a0d)'
+      },
+      {
+        id: 7, name: 'Nitro Cold Brew', origin: 'Brazil', price: '5.50',
+        desc: 'Velvet texture and a cascading pour. Nitrogen-infused for a stout-like mouthfeel.',
+        flavors: ['Chocolate', 'Hazelnut', 'Velvet'], category: 'cold', tag: 'New',
+        color: 'linear-gradient(145deg,#0d0d1a,#1a0d05)'
+      },
+      {
+        id: 8, name: 'Pumpkin Latte', origin: 'Guatemala', price: '5.00',
+        desc: 'Seasonal house syrup of roasted pumpkin and cinnamon. Autumn in a cup.',
+        flavors: ['Pumpkin', 'Cinnamon', 'Vanilla'], category: 'seasonal', tag: 'Seasonal',
+        color: 'linear-gradient(145deg,#4d2d0d,#2d1a0d)'
+      },
+    ];
+
+    const ORIGINS_DATA = [
+      {
+        country: 'Ethiopia', region: 'Yirgacheffe',
+        notes: 'The birthplace of coffee. Elevated terroir at 1,900–2,200m producing florals and vivid stone fruit you simply cannot replicate elsewhere.',
+        process: 'Natural', elevation: '2,100m', harvest: 'Nov–Jan',
+        colorA: '#1a0d2d', colorB: '#4d1a3d'
+      },
+      {
+        country: 'Colombia', region: 'Huila',
+        notes: 'Colombia\'s southern highlands produce coffees of remarkable clarity: crisp acidity, round sweetness, and the reliability of a region that takes quality personally.',
+        process: 'Washed', elevation: '1,750m', harvest: 'Apr–Jun',
+        colorA: '#0d1a0d', colorB: '#1a4d2e'
+      },
+      {
+        country: 'Panama', region: 'Boquete',
+        notes: 'Home of the Geisha variety. Boquete\'s volcanic soils and cool maritime air give rise to the most complex and sought-after coffees in the world.',
+        process: 'Natural / Washed', elevation: '1,600m', harvest: 'Jan–Mar',
+        colorA: '#0d1a2d', colorB: '#1a3a4d'
+      },
+      {
+        country: 'Kenya', region: 'Kirinyaga',
+        notes: 'Kenyan coffees are uncompromising. The SL28 and SL34 varieties produce a blackcurrant-intense brightness and a wine-like body that demands attention.',
+        process: 'Wet', elevation: '1,800m', harvest: 'Oct–Dec',
+        colorA: '#1a0d0d', colorB: '#4d1a1a'
+      },
+      {
+        country: 'Guatemala', region: 'Antigua',
+        notes: 'Nestled between three volcanoes, Antigua coffees carry the mineral richness of volcanic soil. Brown sugar, apple, and a satisfying chocolate finish.',
+        process: 'Washed', elevation: '1,500m', harvest: 'Dec–Mar',
+        colorA: '#1a1a0d', colorB: '#2d3d1a'
+      },
+      {
+        country: 'Brazil', region: 'Cerrado',
+        notes: 'Brazil\'s savanna-style growing region delivers consistent, nut-forward coffees with low acidity. Our preferred base for blends and cold brew.',
+        process: 'Pulped Natural', elevation: '900m', harvest: 'May–Sep',
+        colorA: '#2d1a0d', colorB: '#4d2d0d'
+      },
+    ];
+
+    const TESTIMONIALS_DATA = [
+      { name: 'Aisha Komolafe', role: 'Food Writer, The Guardian', text: 'Terroir has changed how I think about coffee. The Geisha pour-over is the single most memorable cup I\'ve had outside of a cupping in origin. Extraordinary.', rating: 5, color: '#4d2d1a' },
+      { name: 'Tom Westerley', role: 'Chef, Islington', text: 'We source Terroir\'s espresso blend for our restaurant. Guests ask about it every week. It holds beautifully with milk and stands alone with equal elegance.', rating: 5, color: '#1a3a2d' },
+      { name: 'Mia Strand', role: 'Specialty Coffee Buyer', text: 'The level of traceability and care in their sourcing is rare. This is what I mean when I talk about third-wave done right — relationship-first, cup-second.', rating: 5, color: '#1a1a4d' },
+      { name: 'Ravi Bhattacharya', role: 'Architect & Daily Regular', text: 'My morning doesn\'t start without stopping in. The cortado is perfect — always. The space is calm and the staff genuinely understand what they\'re serving.', rating: 5, color: '#2d1a3d' },
+      { name: 'Clara Hoffmann', role: 'Subscription Member', text: 'I\'ve tried four other subscription services. Terroir is in a different league. The Ethiopia Natural is floral in a way that genuinely surprises me every time.', rating: 5, color: '#1a2d1a' },
+      { name: 'James Park', role: 'Coffee Blogger', text: 'The transparency about processing methods and farm relationships is unmatched in London. You can taste the care in every single cup.', rating: 5, color: '#3d2d0d' },
+    ];
+
+    /* ═══════════════════════════════════════════
+       MODULE: LOADER
+    ═══════════════════════════════════════════ */
+    const loaderModule = (() => {
+      const loader = document.getElementById('pageLoader');
+      const bar = document.getElementById('loaderBar');
+
+      const init = () => {
+        requestAnimationFrame(() => {
+          bar.style.width = '100%';
+          setTimeout(() => {
+            loader.classList.add('done');
+            setTimeout(() => { loader.style.display = 'none'; }, 700);
+          }, 1400);
+        });
+      };
+
+      return { init };
+    })();
+
+    /* ═══════════════════════════════════════════
+       MODULE: THEME
+    ═══════════════════════════════════════════ */
+    const themeModule = (() => {
+      const STORAGE_KEY = 'terroir-theme';
+      const html = document.documentElement;
+      const btn = document.getElementById('themeToggle');
+      let current = 'light';
+
+      const apply = (theme) => {
+        current = theme;
+        html.setAttribute('data-theme', theme);
+        btn.setAttribute('aria-label', `Switch to ${theme === 'light' ? 'dark' : 'light'} theme`);
+        localStorage.setItem(STORAGE_KEY, theme);
+      };
+
+      const toggle = () => apply(current === 'light' ? 'dark' : 'light');
+
+      const init = () => {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        apply(saved || preferred);
+        btn.addEventListener('click', toggle);
+        // Listen for system changes
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+          if (!localStorage.getItem(STORAGE_KEY)) apply(e.matches ? 'dark' : 'light');
+        });
+      };
+
+      return { init };
+    })();
+
+    /* ═══════════════════════════════════════════
+       MODULE: NAVIGATION
+    ═══════════════════════════════════════════ */
+    const navModule = (() => {
+      const nav = document.getElementById('mainNav');
+      const hamburger = document.getElementById('hamburger');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileLinks = document.querySelectorAll('[data-mobile-link]');
+      const navLinks = document.querySelectorAll('.nav__link');
+      const navCta = document.getElementById('navCta');
+      let lastScroll = 0;
+      let isOpen = false;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        // Scrolled class
+        nav.classList.toggle('scrolled', scrollY > 10);
+
+        // Show nav CTA after hero
+        const heroH = document.getElementById('hero')?.offsetHeight || 600;
+        navCta.style.display = scrollY > heroH * 0.7 ? 'inline-flex' : 'none';
+
+        // Active link highlight
+        const sections = document.querySelectorAll('section[id]');
+        let active = '';
+        sections.forEach(sec => {
+          if (sec.offsetTop - 120 <= scrollY) active = sec.id;
+        });
+        navLinks.forEach(l => l.classList.toggle('active', l.dataset.section === active));
+
+        lastScroll = scrollY;
+      };
+
+      const toggleMenu = () => {
+        isOpen = !isOpen;
+        hamburger.classList.toggle('open', isOpen);
+        mobileMenu.classList.toggle('open', isOpen);
+        mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+        hamburger.setAttribute('aria-expanded', String(isOpen));
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      };
+
+      const closeMenu = () => {
+        if (!isOpen) return;
+        isOpen = false;
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+        hamburger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      };
+
+      const init = () => {
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            requestAnimationFrame(() => { handleScroll(); ticking = false; });
+            ticking = true;
+          }
+        }, { passive: true });
+
+        hamburger.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(l => l.addEventListener('click', closeMenu));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+        handleScroll();
+      };
+
+      return { init };
+    })();
+
+    /* ═══════════════════════════════════════════
+       MODULE: MENU
+    ═══════════════════════════════════════════ */
+    const menuModule = (() => {
+      const grid = document.getElementById('menuGrid');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      let activeFilter = 'all';
+
+      const createCard = (item) => {
+        const card = document.createElement('article');
+        card.className = 'menu-card';
+        card.setAttribute('role', 'listitem');
+        card.setAttribute('data-category', item.category);
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-label', `${item.name} — ${item.price}`);
+
+        const flavorsHtml = item.flavors.map(f => `<span class="flavor-chip">${f}</span>`).join('');
+        const tagHtml = item.tag ? `<span class="menu-card__tag">${item.tag}</span>` : '';
+
+        card.innerHTML = `
+          <div class="menu-card__image">
+            <div class="menu-card__image-bg" style="background:${item.color};" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:70%;opacity:0.8;">
+                <circle cx="60" cy="60" r="40" fill="rgba(200,162,122,0.1)" stroke="rgba(200,162,122,0.2)" stroke-width="1"/>
+                <circle cx="60" cy="60" r="25" fill="rgba(200,162,122,0.08)" stroke="rgba(200,162,122,0.15)" stroke-width="0.8"/>
+                <text x="60" y="66" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="9" fill="rgba(245,237,224,0.4)" letter-spacing="1">${item.origin.split(' ')[0].toUpperCase()}</text>
+              </svg>
+            </div>
+            ${tagHtml}
+          </div>
+          <div class="menu-card__body">
+            <h3 class="menu-card__name">${item.name}</h3>
+            <div class="menu-card__origin">${item.origin}</div>
+            <div class="menu-card__flavors" aria-label="Flavor notes: ${item.flavors.join(', ')}">${flavorsHtml}</div>
+            <p class="menu-card__desc">${item.desc}</p>
+            <div class="menu-card__footer">
+              <span class="menu-card__price" aria-label="Price: £${item.price}">£${item.price}</span>
+              <button class="menu-card__add" aria-label="Add ${item.name} to order" data-item-id="${item.id}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        `;
+
+        card.querySelector('.menu-card__add').addEventListener('click', (e) => {
+          e.stopPropagation();
+          showToast(`${item.name} added ✓`);
+          const btn = e.currentTarget;
+          btn.style.transform = 'rotate(90deg) scale(1.2)';
+          setTimeout(() => { btn.style.transform = ''; }, 400);
+        });
+
+        return card;
+      };
+
+      const filter = (category) => {
+        activeFilter = category;
+        const cards = grid.querySelectorAll('.menu-card');
+
+        cards.forEach(card => {
+          const match = category === 'all' || card.dataset.category === category;
+          if (match) {
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.96)';
+            card.classList.remove('hidden');
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                card.style.transition = 'opacity 0.4s, transform 0.4s';
+                card.style.opacity = '1';
+                card.style.transform = '';
+              });
+            });
+          } else {
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.96)';
+            setTimeout(() => card.classList.add('hidden'), 350);
+          }
+        });
+      };
+
+      const init = () => {
+        MENU_ITEMS.forEach(item => grid.appendChild(createCard(item)));
+
+        filterBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            filterBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+            btn.classList.add('active');
+            btn.setAttribute('aria-pressed', 'true');
+            filter(btn.dataset.filter);
+          });
+        });
+      };
+
+      return { init };
+    })();
+
+    /* ═══════════════════════════════════════════
+       MODULE: ORIGINS
+    ═══════════════════════════════════════════ */
+    const originsModule = (() => {
+      const grid = document.getElementById('originsGrid');
+
+      const createCard = (origin) => {
+        const card = document.createElement('article');
+        card.className = 'origin-card reveal';
+        card.setAttribute('tabindex', '0');
+        card.innerHTML = `
+          <div class="origin-card__visual">
+            <div class="origin-card__map-bg" style="background:linear-gradient(145deg,${origin.colorA},${origin.colorB});" aria-hidden="true">
+              <svg viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;position:absolute;inset:0;">
+                <defs>
+                  <radialGradient id="glow${origin.country}" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="rgba(200,162,122,0.3)"/>
+                    <stop offset="100%" stop-color="transparent"/>
+                  </radialGradient>
+                </defs>
+                <rect width="200" height="100" fill="url(#glow${origin.country})"/>
+                <!-- Abstract country silhouette dots -->
+                ${Array.from({length: 24}, (_,i) => {
+                  const x = 20 + (i % 8) * 22 + Math.sin(i*1.5)*8;
+                  const y = 25 + Math.floor(i/8) * 22 + Math.cos(i*2)*6;
+                  const r = 1 + Math.random()*1.5;
+                  return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="rgba(200,162,122,0.25)"/>`;
+                }).join('')}
+                <text x="100" y="58" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="18" font-weight="300" fill="rgba(245,237,224,0.5)" letter-spacing="3">${origin.country.toUpperCase()}</text>
+              </svg>
+            </div>
+          </div>
+          <div class="origin-card__body">
+            <div class="origin-card__country">${origin.country}</div>
+            <h3 class="origin-card__region">${origin.region}</h3>
+            <p class="origin-card__notes">${origin.notes}</p>
+            <div class="origin-card__meta">
+              <div class="origin-meta__item">
+                <span class="origin-meta__label">Process</span>
+                <span class="origin-meta__value">${origin.process}</span>
+              </div>
+              <div class="origin-meta__item">
+                <span class="origin-meta__label">Elevation</span>
+                <span class="origin-meta__value">${origin.elevation}</span>
+              </div>
+              <div class="origin-meta__item">
+                <span class="origin-meta__label">Harvest</span>
+                <span class="origin-meta__value">${origin.harvest}</span>
+              </div>
+            </div>
+          </div>
+        `;
+        return card;
+      };
+
+      const init = () => {
+        ORIGINS_DATA.forEach(origin => grid.appendChild(createCard(origin)));
+      };
+
+      return { init };
+    })();
+
+    /* ═══════════════════════════════════════════
+       MODULE: SLIDER (Testimonials)
+    ═══════════════════════════════════════════ */
+    const sliderModule = (() => {
+      const track = document.getElementById('sliderTrack');
+      const dotsWrap = document.getElementById('sliderDots');
+      const prevBtn = document.getElementById('sliderPrev');
+      const nextBtn = document.getElementById('sliderNext');
+
+      let currentIdx = 0;
+      let slidesPerView = 1;
+      let totalSlides = 0;
+      let maxIdx = 0;
+      let autoTimer = null;
+
+      const getSlidesPerView = () => {
+        if (window.innerWidth >= 1024) return 3;
+        if (window.innerWidth >= 768) return 2;
+        return 1;
+      };
+
+      const createCard = (item) => {
+        const slide = document.createElement('div');
+        slide.className = 'testimonial-slide';
+        slide.setAttribute('role', 'tabpanel');
+        slide.innerHTML = `
+          <div class="testimonial-card">
+            <div class="testimonial-card__stars" aria-label="${item.rating} out of 5 stars">
+              ${'★'.repeat(item.rating)}
+            </div>
+            <p class="testimonial-card__text">"${item.text}"</p>
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__avatar">
+                <div class="testimonial-card__avatar-bg" style="background:${item.color};" aria-hidden="true">
+                  ${item.name[0]}
+                </div>
+              </div>
+              <div>
+                <div class="testimonial-card__name">${item.name}</div>
+                <div class="testimonial-card__role">${item.role}</div>
+              </div>
+            </div>
+          </div>
+        `;
+        return slide;
+      };
+
+      const goTo = (idx) => {
+        currentIdx = Math.max(0, Math.min(idx, maxIdx));
+        track.style.transform = `translateX(-${currentIdx * (100 / slidesPerView)}%)`;
+        updateDots();
+      };
+
+      const updateDots = () => {
+        dotsWrap.querySelectorAll('.slider-dot').forEach((d, i) => {
+          d.classList.toggle('active', i === currentIdx);
+          d.setAttribute('aria-selected', String(i === currentIdx));
+        });
+      };
+
+      const buildDots = () => {
+        dotsWrap.innerHTML = '';
+        for (let i = 0; i <= maxIdx; i++) {
+          const dot = document.createElement('button');
+          dot.className = `slider-dot${i === 0 ? ' active' : ''}`;
+          dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+          dot.setAttribute('role', 'tab');
+          dot.setAttribute('aria-selected', String(i === 0));
+          dot.addEventListener('click', () => goTo(i));
+          dotsWrap.appendChild(dot);
+        }
+      };
+
+      const setup = () => {
+        slidesPerView = getSlidesPerView();
+        totalSlides = TESTIMONIALS_DATA.length;
+        maxIdx = totalSlides - slidesPerView;
+        if (currentIdx > maxIdx) currentIdx = 0;
+
+        track.querySelectorAll('.testimonial-slide').forEach(s => {
+          s.style.minWidth = `${100 / slidesPerView}%`;
+        });
+
+        buildDots();
+        goTo(currentIdx);
+      };
+
+      const startAuto = () => {
+        autoTimer = setInterval(() => goTo((currentIdx + 1) > maxIdx ? 0 : currentIdx + 1), 5000);
+      };
+
+      const stopAuto = () => clearInterval(autoTimer);
+
+      const init = () => {
+        TESTIMONIALS_DATA.forEach(item => track.appendChild(createCard(item)));
+
+        prevBtn.addEventListener('click', () => { stopAuto(); goTo(currentIdx - 1); startAuto(); });
+        nextBtn.addEventListener('click', () => { stopAuto(); goTo(currentIdx + 1 > maxIdx ? 0 : currentIdx + 1); startAuto(); });
+
+        // Touch/swipe
+        let touchStartX = 0;
+        track.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; stopAuto(); }, { passive: true });
+        track.addEventListener('touchend', (e) => {
+          const diff = touchStartX - e.changedTouches[0].clientX;
+          if (Math.abs(diff) > 40) {
+            diff > 0 ? goTo(currentIdx + 1 > maxIdx ? 0 : currentIdx + 1) : goTo(currentIdx - 1);
+          }
+          startAuto();
+        });
+
+        // Keyboard navigation
+        track.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft') { stopAuto(); goTo(currentIdx - 1); startAuto(); }
+          if (e.key === 'ArrowRight') { stopAuto(); goTo(currentIdx + 1 > maxIdx ? 0 : currentIdx + 1); startAuto(); }
+        });
+
+        setup();
+        startAuto();
+
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(setup, 200);
+        }, { passive: true });
+      };
+
+      return { init };
+    })();
+
+    /* ═══════════════════════════════════════════
+       MODULE: ANIMATIONS (Intersection Observer)
+    ═══════════════════════════════════════════ */
+    const animationsModule = (() => {
+      let observer;
+
+      const init = () => {
+        if (!('IntersectionObserver' in window)) {
+          // Fallback: show everything
+          document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+            el.style.opacity = '1';
+            el.style.transform = 'none';
+          });
+          return;
+        }
+
+        observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+          observer.observe(el);
+        });
+      };
+
+      // Re-observe dynamically added elements
+      const observe = (el) => observer?.observe(el);
+
+      return { init, observe };
+    })();
+
+    /* ═══════════════════════════════════════════
+       MODULE: FORM
+    ═══════════════════════════════════════════ */
+    const formModule = (() => {
+      const form = document.getElementById('contactForm');
+      const success = document.getElementById('formSuccess');
+      const submitBtn = document.getElementById('formSubmit');
+
+      const validateEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+      const setError = (fieldId, show) => {
+        document.getElementById(fieldId)?.classList.toggle('has-error', show);
+      };
+
+      const validate = () => {
+        let valid = true;
+
+        const name = form.name.value.trim();
+        setError('fieldName', !name);
+        if (!name) valid = false;
+
+        const email = form.email.value.trim();
+        setError('fieldEmail', !validateEmail(email));
+        if (!validateEmail(email)) valid = false;
+
+        const message = form.message.value.trim();
+        setError('fieldMessage', !message);
+        if (!message) valid = false;
+
+        return valid;
+      };
+
+      const init = () => {
+        if (!form) return;
+
+        // Floating label workaround for select
+        const subjectSelect = form.querySelector('select');
+        if (subjectSelect) {
+          subjectSelect.addEventListener('change', () => {
+            document.getElementById('fieldSubject')?.classList.toggle('has-value', !!subjectSelect.value);
+          });
+        }
+
+        // Live validation on blur
+        ['name', 'email', 'message'].forEach(fieldName => {
+          const input = form[fieldName];
+          if (input) {
+            input.addEventListener('blur', () => {
+              if (fieldName === 'email') setError('fieldEmail', !validateEmail(input.value.trim()));
+              else setError(`field${fieldName.charAt(0).toUpperCase() + fieldName.slice(1)}`, !input.value.trim());
+            });
+          }
+        });
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!validate()) return;
+
+          submitBtn.classList.add('loading');
+          submitBtn.disabled = true;
+
+          setTimeout(() => {
+            submitBtn.classList.remove('loading');
+            form.style.display = 'none';
+            success.classList.add('show');
+            showToast('Message sent successfully ✓');
+          }, 1800);
+        });
+      };
+
+      return { init };
+    })();
+
+    /* ═══════════════════════════════════════════
+       MODULE: BACK TO TOP
+    ═══════════════════════════════════════════ */
+    const backToTopModule = (() => {
+      const btn = document.getElementById('backToTop');
+
+      const init = () => {
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            requestAnimationFrame(() => {
+              btn.classList.toggle('visible', window.scrollY > 500);
+              ticking = false;
+            });
+            ticking = true;
+          }
+        }, { passive: true });
+
+        btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      };
+
+      return { init };
+    })();
+
+    /* ═══════════════════════════════════════════
+       TOAST UTILITY
+    ═══════════════════════════════════════════ */
+    const showToast = (msg, duration = 2600) => {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), duration);
+    };
+
+    /* ═══════════════════════════════════════════
+       INIT
+    ═══════════════════════════════════════════ */
+    document.addEventListener('DOMContentLoaded', () => {
+      loaderModule.init();
+      themeModule.init();
+      navModule.init();
+      menuModule.init();
+      originsModule.init();
+      sliderModule.init();
+      formModule.init();
+      backToTopModule.init();
+
+      // Animations last (so dynamically rendered elements are present)
+      setTimeout(() => animationsModule.init(), 100);
+
+      // Smooth focus management for keyboard users
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') document.body.classList.add('using-keyboard');
+      });
+      document.addEventListener('mousedown', () => document.body.classList.remove('using-keyboard'));
+    });
+  </script>
+</body>
+</html>
